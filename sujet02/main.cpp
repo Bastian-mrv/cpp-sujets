@@ -31,12 +31,13 @@ struct Ensemble{
         };
         bool appartenance(int n);
         void afficher() const{
-            for(int i = 0; i<TAILLE; i++){
+            for(int i = 0; i<nbEntiers; i++){
                 cout <<tableau[i]<<endl;
             }
         };
         bool egalite(const Ensemble &e);
         Ensemble intersection(const Ensemble &e);
+        Ensemble nb_premiers();
     private :
         int tableau[TAILLE];
         int nbEntiers;
@@ -75,6 +76,18 @@ Ensemble Ensemble::intersection(const Ensemble &e){//test d'égalité et pas d'a
     return inter;
 }
 
+Ensemble Ensemble::nb_premiers(){
+    int liste_premier[11] = {1,2,3,5,7,11,13,17,19,23,29};//accolade pas crochets
+    Ensemble premiers;
+    for(int i = 0; i < 10; i++){
+        if(contient(liste_premier[i])){
+            premiers.ajouter(liste_premier[i]);
+        }
+    }
+    return premiers;
+}
+
+
 int main() {
     Ensemble e1;
     e1.ajouter(1);
@@ -95,6 +108,7 @@ int main() {
     e1.egalite(e2) ? cout << "Les deux ensembles sont identiques" << endl : cout << "Les deux ensembles sont differentes" << endl;
     e1.intersection(e2).afficher();
 
+    e1.nb_premiers().afficher();
 
     return 0;
 }
