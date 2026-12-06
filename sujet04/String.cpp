@@ -48,7 +48,7 @@ bool String::estEgal(const String& str2) const
         return false;
 }
 
-int main()
+/*int main()
 {
     String s1("salut");
     String s2 = s1;
@@ -68,9 +68,9 @@ int main()
      * on peut passer a la fonction estEgal un char*, car celui-ci est
      * automatiquement converti en un objet String grace au constructeur
      * String(const char*)
-     */
+     
     if (s1.estEgal("salut"))
         cout << "conversion char* => String : ok" << endl;
 
     return 0;
-}
+}*/
